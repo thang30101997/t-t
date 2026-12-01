@@ -1,0 +1,24 @@
+name: Test MacroDroid Alarm
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  trigger-alarm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Run alarm test script
+        env:
+          MACRODROID_WEBHOOK_URL: ${{ secrets.MACRODROID_WEBHOOK_URL }}
+        run: python test_alarm.py
